@@ -1,47 +1,50 @@
-# Hướng dẫn deploy lên VPS (aaPanel) với tên miền thật
+# Hướng dẫn deploy lên VPS (aaPanel) – spakhiemthianyen.com
 
-**Mô hình:** Nginx (aaPanel, HTTPS) → Next.js chạy bằng PM2 ở `127.0.0.1:3010`.
-Next.js gọi Supabase **nội bộ** qua `127.0.0.1:8100` (gateway Envoy của `sbshared`).
-Ảnh Storage được Nginx chuyển tiếp qua chính tên miền: `https://<tên-miền>/storage/v1/object/public/massage-anyen-media/...`.
+Kiến trúc: Nginx (aaPanel, *Proxy Project*) → Next.js chạy bằng PM2 ở `127.0.0.1:3010` → Supabase dùng chung ở `127.0.0.1:8100`.
+Ảnh trong Storage được tải qua chính tên miền (`/storage/v1/object/public/massage-anyen-media/...`), không lộ cổng Supabase.
 
-## 0. Điều kiện trước khi deploy
-- [ ] Đã mua tên miền (hiện `massagekhiemthianyen.com` **chưa được đăng ký**).
-- [ ] Trỏ DNS: bản ghi `A` cho `@` và `www` → `157.10.200.113`. Kiểm tra: `nslookup massagekhiemthianyen.com 8.8.8.8`.
-- [x] VPS đã có Node.js v22.23.5 và PM2 7.1.2, cổng 3010 đang trống (kiểm tra 11/12/2026).
+| Thành phần | Vị trí trên VPS |
+|---|---|
+| Source + `.env.production` | `/www/massage-anyen/src` (ngoài web root, `.env` chmod 600) |
+| Bản đang chạy (standalone) | `/www/massage-anyen/app` (bản trước: `app.old`) |
+| PM2 | app `massage-anyen`, file `/www/massage-anyen/ecosystem.config.cjs` |
+| Nginx | `/www/server/panel/vhost/nginx/spakhiemthianyen.com.conf` (bản sao lưu: `/root/spakhiemthianyen.com.conf.bak`) |
+| Log build | `/www/massage-anyen/build.log` |
 
-## 1. Tạo website trong aaPanel
-aaPanel → Website → **Add site** → domain `massagekhiemthianyen.com` + `www.massagekhiemthianyen.com`, PHP: *Pure static*.
-→ tab **SSL** → Let's Encrypt → tích cả 2 tên miền → Apply → bật **Force HTTPS**.
+> Build **trên VPS** (Linux), không build trên Windows: thư viện xử lý ảnh `sharp` phải đúng hệ điều hành.
 
-## 2. Build bản production (trên máy dev, khi đang mở SSH tunnel cổng 8100)
-Tạo file `.env.production`:
-```bash
-NEXT_PUBLIC_SITE_URL=https://massagekhiemthianyen.com
-NEXT_PUBLIC_MEDIA_URL=https://massagekhiemthianyen.com
-NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:8100
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<giống .env.local>
-NEXT_PUBLIC_SUPABASE_SCHEMA=massage_anyen
-```
-Chạy (Git Bash): `bash deploy/build-release.sh` → tạo `massage-anyen-release.tgz`.
+## Trạng thái (11/12/2026)
+- [x] Source đã upload, build thành công, PM2 chạy `massage-anyen` (đã `pm2 save`, `pm2-root` tự khởi động cùng VPS).
+- [x] aaPanel → Website → **Proxy Project** `spakhiemthianyen.com` + `www` → `http://127.0.0.1:3010`.
+- [x] Thêm `location` ảnh Storage trong khối `#SERVER-BLOCK` của file Nginx (chỉ cho GET/HEAD).
+- [x] **DNS**: tên miền mua ở P.A Việt Nam, cần thêm bản ghi `A` `@` và `www` → `157.10.200.113`.
+- [x] **SSL** (cấp 11/12/2026, hết hạn 11/03/2027, aaPanel tự gia hạn), Force HTTPS đã bật: khi DNS chạy, aaPanel → Website → Proxy Project → site → **SSL** → Let's Encrypt → tích 2 tên miền → Apply → bật **Force HTTPS**.
+- [ ] Kiểm tra sau deploy (cuối file).
 
-## 3. Upload & chạy trên VPS
-1. aaPanel → Files → `/www/wwwroot/massagekhiemthianyen.com/` → upload `massage-anyen-release.tgz`.
-2. Terminal:
+Kiểm tra DNS: `nslookup spakhiemthianyen.com 8.8.8.8` phải ra `157.10.200.113`.
+
+> Lưu ý: lệnh `nginx` trong PATH là bản nginx hệ thống. Nginx của aaPanel là `/www/server/nginx/sbin/nginx` (`-t` để kiểm tra, `-s reload` để nạp lại).
+
+## Cập nhật phiên bản mới
+1. Trên máy dev, đóng gói source (không kèm `node_modules`, `.next`, `.git`, `.env.local`) thành `massage-anyen-src.tgz` có thư mục gốc `src/`, kèm `src/.env.production`:
    ```bash
-   cd /www/wwwroot/massagekhiemthianyen.com
-   rm -rf app && tar -xzf massage-anyen-release.tgz
-   pm2 start ecosystem.config.cjs && pm2 save && pm2 startup
-   curl -sI http://127.0.0.1:3010 | head -1     # phải ra HTTP/1.1 200
+   NEXT_PUBLIC_SITE_URL=https://spakhiemthianyen.com
+   NEXT_PUBLIC_MEDIA_URL=https://spakhiemthianyen.com
+   NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:8100
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<giống .env.local>
+   NEXT_PUBLIC_SUPABASE_SCHEMA=massage_anyen
    ```
+2. aaPanel → Files → `/www/massage-anyen/` → upload file `.tgz`.
+3. Terminal:
+   ```bash
+   cd /www/massage-anyen && rm -rf src && tar -xzf massage-anyen-src.tgz && chmod 600 src/.env.production
+   bash src/deploy/vps-build.sh > build.log 2>&1; tail -5 build.log
+   ```
+   Script `deploy/vps-build.sh` tự `npm ci`, build, thay thư mục `app`, khởi động lại PM2 và in mã HTTP của app.
+4. Lỗi thì quay lại bản trước: `cd /www/massage-anyen && rm -rf app && mv app.old app && pm2 restart massage-anyen`.
 
-## 4. Cấu hình Nginx
-aaPanel → Website → site → **Config**: dán nội dung `deploy/nginx-massagekhiemthianyen.conf` vào trong khối `server { ... }` của cổng 443 (thay cho `location /` mặc định) → Save.
-
-## 5. Kiểm tra sau deploy
-- `https://massagekhiemthianyen.com` mở được, có ổ khoá HTTPS, ảnh hiện đủ.
-- `https://massagekhiemthianyen.com/admin` → đăng nhập → sửa thử 1 dịch vụ → web cập nhật ngay.
-- `https://massagekhiemthianyen.com/sitemap.xml` liệt kê đủ trang.
-- Đổi link website trên Facebook fanpage, khai báo Google Search Console + Google Business Profile.
-
-## Cập nhật phiên bản sau này
-Build lại `massage-anyen-release.tgz` → upload → `rm -rf app && tar -xzf ... && pm2 restart massage-anyen`.
+## Kiểm tra sau deploy
+- `https://spakhiemthianyen.com` mở được, có ổ khoá HTTPS, `www` cũng chạy.
+- `/admin` → đăng nhập → sửa thử 1 dịch vụ → web cập nhật ngay; upload thử 1 ảnh → ảnh hiện qua tên miền.
+- `/sitemap.xml`, `/robots.txt` đúng tên miền.
+- Gắn link website lên Facebook fanpage; khai báo Google Search Console (gửi sitemap) và Google Business Profile.

@@ -2,6 +2,8 @@
 
 Next.js 16 (App Router) + Tailwind CSS 4 + Supabase tự host. Giao diện theo thiết kế Google Stitch (`stitch_massage_khi_m_th_an_y_n_website/`), kế hoạch kỹ thuật ở `docs/ke-hoach-ky-thuat.md`.
 
+Website thật: https://spakhiemthianyen.com — deploy: `docs/huong-dan-deploy.md`, tự deploy khi push GitHub: `docs/huong-dan-auto-deploy.md`.
+
 ## Chạy thử trên máy
 
 ```bash
