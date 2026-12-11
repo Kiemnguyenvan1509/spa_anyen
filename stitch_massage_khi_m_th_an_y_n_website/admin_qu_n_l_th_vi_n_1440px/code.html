@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Thư viện – An Yên Quản trị</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#6B8F71',
+        'sage-deep': '#44664B',
+        'sage-tint': '#E8EFE9',
+        'forest-green': '#2F4A3A',
+        'warm-cream': '#FAF6EF',
+        'soft-beige': '#EFE6D8',
+        'terracotta': '#B9773E',
+        'terracotta-deep': '#8A501A',
+        'zalo-blue': '#0068FF',
+        'zalo-blue-hover': '#0055D4',
+        'light-primary': '#2F4A3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE9',
+        'light-on-primary-container': '#15371F',
+        'light-secondary': '#8A501A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE6D8',
+        'light-on-secondary-container': '#2F1500',
+        'light-surface': '#FAF6EF',
+        'light-on-surface': '#2F4A3A',
+        'light-on-surface-variant': '#484742',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E6E2DB',
+        'light-outline': '#797771',
+        'light-outline-variant': '#DDD4C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="hidden lg:flex w-[280px] shrink-0 bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-primary shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">An Yên – Quản trị</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Quản lý nội dung web</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu quản trị" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminTongQuan.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Tổng quan</span>
+          </a>
+          <a href="../admin-services/AdminDichVu.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-md">Dịch vụ</span>
+          </a>
+          <a href="../admin-pricing/AdminBangGia.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Bảng giá</span>
+          </a>
+          <a href="../admin-team/AdminDoiNguKTV.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md">Đội ngũ KTV</span>
+          </a>
+          <a href="#quan-ly-thu-vien" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Thư viện</span>
+          </a>
+          <a href="../admin-blog/AdminBaiViet.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Bài viết</span>
+          </a>
+          <a href="../admin-reviews/AdminDanhGia.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">reviews</span>
+            <span data-design-text-token="label-md">Đánh giá khách hàng</span>
+          </a>
+          <a href="#banner" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">view_carousel</span>
+            <span data-design-text-token="label-md">Banner trang chủ</span>
+          </a>
+          <a href="#lien-he" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md">Thông tin liên hệ</span>
+          </a>
+          <a href="#tai-khoan" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-md">Tài khoản</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-light-primary-container text-light-on-primary-container flex flex-col gap-1.5">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Cần trợ giúp?</span>
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">Nhắn Zalo kỹ thuật viên khi cần hướng dẫn thêm.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 bg-light-surface-container-low">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low border-b border-light-outline-variant px-page-margin lg:px-gutter-xl min-h-[72px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" aria-label="Mở menu quản trị" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <h1 class="font-title text-headline-md text-light-on-surface" data-design-text-token="headline-md">Thư viện</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="../gallery-desktop/ThuVienDesktop.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md">Xem website</span>
+          </a>
+
+          <div class="inline-flex items-center gap-2.5 min-h-[48px] pl-1.5 pr-3 rounded-full bg-light-surface border border-light-outline-variant">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">CL</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Chủ spa</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main id="quan-ly-thu-vien" class="flex-1 p-page-margin lg:p-gutter-xl max-w-[1160px] w-full flex flex-col gap-gutter-lg pb-24">
+
+        <!-- TABS: Hình ảnh / Video -->
+        <div class="flex items-center gap-2 border-b border-light-outline-variant pb-3" role="tablist" aria-label="Loại nội dung thư viện">
+          <button type="button" id="tab-images" role="tab" aria-selected="true" onclick="switchTab(&#39;images&#39;)" class="inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
+            <span data-design-text-token="label-lg">Hình ảnh (6)</span>
+          </button>
+          <button type="button" id="tab-videos" role="tab" aria-selected="false" onclick="switchTab(&#39;videos&#39;)" class="inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">smart_display</span>
+            <span data-design-text-token="label-lg">Video (3)</span>
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: HÌNH ẢNH -->
+        <section id="panel-images" role="tabpanel" class="flex flex-col gap-gutter-lg">
+          <!-- Multi-file Drag & Drop Upload -->
+          <label class="border-2 border-dashed border-sage-green rounded-xl p-gutter-lg bg-light-surface hover:bg-light-primary-container/20 cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-primary-container text-light-primary shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[28px]">add_photo_alternate</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kéo thả nhiều ảnh vào đây hoặc bấm để chọn</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Có thể chọn nhiều ảnh cùng lúc (JPG, PNG). Bấm vào dòng chữ dưới mỗi ảnh để sửa chú thích.</span>
+            </div>
+            <input type="file" accept="image/*" multiple class="sr-only">
+          </label>
+
+          <!-- Bulk Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-light-surface border border-light-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Đã chọn 2 ảnh</span>
+            <button type="button" onclick="openBulkDeleteModal()" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-terracotta-deep text-light-on-secondary font-label text-label-md shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md">Xóa đã chọn (2)</span>
+            </button>
+          </div>
+
+          <!-- Image Grid with Multi-select Checkboxes & Click-to-edit Caption -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <article class="bg-light-surface border-2 border-light-primary rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAD7awXb1vFBRWDiM3pn5CLddm3GThNWSUvgvIuhW7VKLz0bJykNpNQGVxIlH04pPI6LkSNMVciruHUM_v4saNEzhPuCOKwYJ2BHFAFbUJplzEatHn0Au8TKVuP_LCG4m2bhL3AyHc47tPGaNsSsMCLxAuVrxo2LHMfVNuoUSnw_hmAZGvS181Ik4H5J_q1rI325rX9Xo9zUvBUCA5M5ea2RK3GHpWa1xdMtki0by5ocVFFi9jZFA" alt="Phòng trị liệu yên tĩnh" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" checked aria-label="Chọn ảnh Phòng trị liệu yên tĩnh" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Phòng trị liệu yên tĩnh với ánh đèn vàng ấm" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+            <article class="bg-light-surface border-2 border-light-primary rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOsok_ZTXoAYqGdPqYV1mg__qyAkFIUJjPcLj946RUr36DcR4j1NwjQ0b-khuVTuct259UsWWn7y6c31c6DibeYi7BkPtfXMxZNpyghVgBb_Lu0hyTBTYpUt0c8r_IKKVzAgPcjlXbXQxdvl1zv1v3_lObH0T45vEiDHBO3IXdCWM0YKPL94Jo0ZYgFT97NbprSKcR3XNletdn6CEgQJ-3_iePbkMRgQ1BQ0_k3Bc_irZZncWMrA" alt="KTV đang massage vai gáy" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" checked aria-label="Chọn ảnh KTV đang massage vai gáy" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Kỹ thuật viên tập trung bấm huyệt vai gáy" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHeQLnCotF2fn18GnT3qDvCntQyutXXXfrpmmvtt6RXvxAXJyotThPh6rYGLA14HkEayJ5AATs2OPZMDETh66-XqaCn1AiZJxaumriNHB44GjQpFHTaVkBCVknIs-3w6I9TTZBzWtJlZa6h77HFCviWE0Qgbqb6lJLE5UGMObLtnIqz1ZXryLXGfgmya3xjVwbGIvIVh9VoKh0pI6cBDyQfYVh8qh_Si5IkVIOC7r2910VhA0cq8XxsAOaJg" alt="Đá bazan nóng" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" aria-label="Chọn ảnh Đá bazan nóng" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Đá bazan tự nhiên được làm ấm trước mỗi ca" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBumGAC8rmN4AenlGtPvcHbHynZVrwFsWTWc-N4QeUcVQ_PQb3bVbgcrjSWrZKT086nf906O4VMHLoxAdu3a8K05P2RcfN_aKWXVho8HDnI3Eb6zIBKK-73rT1fiyGV_qVv6XeqgELWGXkqYoGYGd2JlmtvObwf-nppJbPuyCMb4XYdd6dFcmiaNCFYdB68nLrvwdvyQQNj55tpAB47Vay-S0Bb635vxPYQ5Y7ve4WYQI3cCGyzBL2FBYU" alt="Bộ ống giác hơi" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" aria-label="Chọn ảnh Bộ ống giác hơi" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Ống giác hơi tiệt trùng sạch sẽ" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyovjSuAS1EeBqj2uZeJCs8p-n0OE2Hq7BVVWMVyCugBOF-QT_HZj_eHNqVfAvkf7SZdj7FaphKi-jXNPrXRG7CMlRg9N24iw3jGS4ZCHtHBsS0Dof54NJBLqFUFUfKKAGErrsYoJQHSOrq5HjBlrFu_K2z1LREqg7CQ-bpHbB0yO66Y-u6gIpy494_YHhhUIQanv_xd1amgCTuC8oFhUaFgXWLzM1WyqIPqgbHMHhgNqeIDs1m3DNow" alt="Thảo dược tự nhiên" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" aria-label="Chọn ảnh Thảo dược tự nhiên" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Gừng, sả và lá ngải cứu dùng trong ngâm chân" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 shadow-sm flex flex-col gap-2.5 h-full">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtDsQ2d_ivG2rZnsn3yzWglw5-rtdXita2p2PZag3u9zRfuhaVQbpbn1Iu62jjKThodakvuO-u8yJf35jyfR1YAQns46Pi9zs8Pf5epw2YSyDOTk1UQIrlrH8PQl5oYgiAOkUCYaYi3F935udsbqH6hrQfpalbLb6L1DoUSh2cOVjVFZLXlHPxNEMmOtTUdzdAOrCba6qfhAmBLvm2_ImPq-BuIGO8nCETOE5xT0Zuq_rdqqEHzEEo3usw" alt="Không gian đón khách" class="w-full aspect-[4/3] object-cover rounded-lg">
+                <label class="absolute top-2 left-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-low/95 shadow-sm cursor-pointer">
+                  <input type="checkbox" aria-label="Chọn ảnh Không gian đón khách" class="w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+              <input type="text" value="Chăm sóc khách hàng tận tâm tại An Yên" aria-label="Chú thích ảnh" class="w-full min-h-[44px] px-2.5 rounded-md bg-light-surface-container-low border border-transparent hover:border-light-outline-variant focus:border-light-primary font-body text-body-sm text-light-on-surface">
+            </article>
+
+          </div>
+        </section>
+
+        <!-- TAB PANEL 2: VIDEO (FACEBOOK REELS) -->
+        <section id="panel-videos" role="tabpanel" class="hidden flex-col gap-gutter-lg">
+          <div class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <label for="fb-video-url" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dán link video Facebook</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="fb-video-url" type="url" value="https://www.facebook.com/reel/102938475612" placeholder="Dán đường dẫn Facebook Reel vào đây..." class="flex-1 min-h-[52px] px-4 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md">
+              <button type="button" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Thêm video</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hệ thống sẽ tự động lấy ảnh bìa (thumbnail) từ video Facebook của bạn.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 flex flex-col gap-2.5 h-full">
+              <div class="relative aspect-[9/16] rounded-lg overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOsok_ZTXoAYqGdPqYV1mg__qyAkFIUJjPcLj946RUr36DcR4j1NwjQ0b-khuVTuct259UsWWn7y6c31c6DibeYi7BkPtfXMxZNpyghVgBb_Lu0hyTBTYpUt0c8r_IKKVzAgPcjlXbXQxdvl1zv1v3_lObH0T45vEiDHBO3IXdCWM0YKPL94Jo0ZYgFT97NbprSKcR3XNletdn6CEgQJ-3_iePbkMRgQ1BQ0_k3Bc_irZZncWMrA" alt="Reel bấm huyệt cổ vai gáy" class="w-full h-full object-cover">
+                <span class="absolute inset-0 flex items-center justify-center bg-forest-green/25">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary shadow">
+                    <span class="material-symbols-outlined text-[28px]">play_arrow</span>
+                  </span>
+                </span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1 ngày làm việc tại An Yên</span>
+              <button type="button" class="mt-auto min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-terracotta-deep font-label text-label-md" data-design-text-token="label-md">Xóa video</button>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 flex flex-col gap-2.5 h-full">
+              <div class="relative aspect-[9/16] rounded-lg overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHeQLnCotF2fn18GnT3qDvCntQyutXXXfrpmmvtt6RXvxAXJyotThPh6rYGLA14HkEayJ5AATs2OPZMDETh66-XqaCn1AiZJxaumriNHB44GjQpFHTaVkBCVknIs-3w6I9TTZBzWtJlZa6h77HFCviWE0Qgbqb6lJLE5UGMObLtnIqz1ZXryLXGfgmya3xjVwbGIvIVh9VoKh0pI6cBDyQfYVh8qh_Si5IkVIOC7r2910VhA0cq8XxsAOaJg" alt="Reel chườm đá nóng" class="w-full h-full object-cover">
+                <span class="absolute inset-0 flex items-center justify-center bg-forest-green/25">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary shadow">
+                    <span class="material-symbols-outlined text-[28px]">play_arrow</span>
+                  </span>
+                </span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quy trình chườm đá nóng</span>
+              <button type="button" class="mt-auto min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-terracotta-deep font-label text-label-md" data-design-text-token="label-md">Xóa video</button>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-3 flex flex-col gap-2.5 h-full">
+              <div class="relative aspect-[9/16] rounded-lg overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAD7awXb1vFBRWDiM3pn5CLddm3GThNWSUvgvIuhW7VKLz0bJykNpNQGVxIlH04pPI6LkSNMVciruHUM_v4saNEzhPuCOKwYJ2BHFAFbUJplzEatHn0Au8TKVuP_LCG4m2bhL3AyHc47tPGaNsSsMCLxAuVrxo2LHMfVNuoUSnw_hmAZGvS181Ik4H5J_q1rI325rX9Xo9zUvBUCA5M5ea2RK3GHpWa1xdMtki0by5ocVFFi9jZFA" alt="Reel không gian phòng" class="w-full h-full object-cover">
+                <span class="absolute inset-0 flex items-center justify-center bg-forest-green/25">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary shadow">
+                    <span class="material-symbols-outlined text-[28px]">play_arrow</span>
+                  </span>
+                </span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Góc yên tĩnh giữa Phú Nhuận</span>
+              <button type="button" class="mt-auto min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-terracotta-deep font-label text-label-md" data-design-text-token="label-md">Xóa video</button>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Bulk Delete Modal -->
+    <div id="bulk-delete-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-delete-title" class="fixed inset-0 z-50 hidden items-center justify-center p-page-margin bg-forest-green/40">
+      <div class="w-full max-w-md bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <h2 id="bulk-delete-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Xóa 2 ảnh đã chọn?</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Các ảnh này sẽ được gỡ khỏi trang Thư viện trên website.</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBulkDeleteModal()" class="min-h-[48px] px-gutter-lg rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Giữ lại</button>
+          <button type="button" onclick="closeBulkDeleteModal()" class="min-h-[48px] px-gutter-lg rounded-full bg-terracotta-deep text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">Xóa ảnh</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const imgTab = document.getElementById('tab-images');
+      const vidTab = document.getElementById('tab-videos');
+      const imgPanel = document.getElementById('panel-images');
+      const vidPanel = document.getElementById('panel-videos');
+      if (tab === 'images') {
+        imgTab.className = 'inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
+        vidTab.className = 'inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg';
+        imgPanel.classList.remove('hidden');
+        imgPanel.classList.add('flex');
+        vidPanel.classList.add('hidden');
+        vidPanel.classList.remove('flex');
+      } else {
+        vidTab.className = 'inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
+        imgTab.className = 'inline-flex items-center gap-2 min-h-[48px] px-gutter-lg rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg';
+        vidPanel.classList.remove('hidden');
+        vidPanel.classList.add('flex');
+        imgPanel.classList.add('hidden');
+        imgPanel.classList.remove('flex');
+      }
+    }
+
+    const bulkModal = document.getElementById('bulk-delete-modal');
+    function openBulkDeleteModal() {
+      bulkModal.classList.remove('hidden');
+      bulkModal.classList.add('flex');
+    }
+    function closeBulkDeleteModal() {
+      bulkModal.classList.add('hidden');
+      bulkModal.classList.remove('flex');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const sidebar = document.getElementById('admin-sidebar');
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+      sidebar.classList.toggle('z-50');
+      sidebar.classList.toggle('shadow-xl');
+    });
+  </script>
+
+
+</body></html>

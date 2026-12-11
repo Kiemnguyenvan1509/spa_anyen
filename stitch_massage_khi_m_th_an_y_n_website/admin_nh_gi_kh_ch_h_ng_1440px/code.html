@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đánh giá khách hàng – An Yên Quản trị</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#6B8F71',
+        'sage-deep': '#44664B',
+        'sage-tint': '#E8EFE9',
+        'forest-green': '#2F4A3A',
+        'warm-cream': '#FAF6EF',
+        'soft-beige': '#EFE6D8',
+        'terracotta': '#B9773E',
+        'terracotta-deep': '#8A501A',
+        'zalo-blue': '#0068FF',
+        'zalo-blue-hover': '#0055D4',
+        'light-primary': '#2F4A3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE9',
+        'light-on-primary-container': '#15371F',
+        'light-secondary': '#8A501A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE6D8',
+        'light-on-secondary-container': '#2F1500',
+        'light-surface': '#FAF6EF',
+        'light-on-surface': '#2F4A3A',
+        'light-on-surface-variant': '#484742',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E6E2DB',
+        'light-outline': '#797771',
+        'light-outline-variant': '#DDD4C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Light Cream #FAF6EF) -->
+    <aside id="admin-sidebar" class="hidden lg:flex w-[280px] shrink-0 bg-light-surface border-r border-light-outline-variant flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-primary shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">An Yên – Quản trị</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Quản lý nội dung web</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu quản trị" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminTongQuan.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Tổng quan</span>
+          </a>
+          <a href="../admin-services/AdminDichVu.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-md">Dịch vụ</span>
+          </a>
+          <a href="../admin-pricing/AdminBangGia.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Bảng giá</span>
+          </a>
+          <a href="../admin-team/AdminDoiNguKTV.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md">Đội ngũ KTV</span>
+          </a>
+          <a href="#thu-vien" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Thư viện</span>
+          </a>
+          <a href="#bai-viet" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Bài viết</span>
+          </a>
+          <a href="#quan-ly-danh-gia" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">reviews</span>
+            <span data-design-text-token="label-md">Đánh giá khách hàng</span>
+          </a>
+          <a href="#banner" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">view_carousel</span>
+            <span data-design-text-token="label-md">Banner trang chủ</span>
+          </a>
+          <a href="#lien-he" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md">Thông tin liên hệ</span>
+          </a>
+          <a href="#tai-khoan" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-lg text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-md">Tài khoản</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-light-primary-container text-light-on-primary-container flex flex-col gap-1.5">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Cần trợ giúp?</span>
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">Nhắn Zalo kỹ thuật viên khi cần hướng dẫn thêm.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 bg-light-surface-container-low">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-low border-b border-light-outline-variant px-page-margin lg:px-gutter-xl min-h-[72px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" aria-label="Mở menu quản trị" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <h1 class="font-title text-headline-md text-light-on-surface" data-design-text-token="headline-md">Đánh giá khách hàng</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="../home-desktop/TrangChuDesktop.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md">Xem website</span>
+          </a>
+
+          <div class="inline-flex items-center gap-2.5 min-h-[48px] pl-1.5 pr-3 rounded-full bg-light-surface border border-light-outline-variant">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">CL</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Chủ spa</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main id="quan-ly-danh-gia" class="flex-1 p-page-margin lg:p-gutter-xl max-w-[1160px] w-full flex flex-col gap-gutter-lg pb-24">
+
+        <!-- Action Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cảm nhận của khách hàng (4)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chọn những đánh giá chân thực để hiển thị trên Trang chủ.</p>
+          </div>
+
+          <button type="button" onclick="openReviewModal(&#39;&#39;, 5, &#39;&#39;)" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-gutter-lg rounded-full bg-light-primary hover:bg-sage-deep text-light-on-primary font-label text-label-lg shadow-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">+ Thêm đánh giá</span>
+          </button>
+        </div>
+
+        <!-- Testimonials List -->
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- Review 1 -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chị Minh Anh</h3>
+                <div class="flex items-center gap-0.5 text-terracotta" aria-label="5 trên 5 sao">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">02/12/2026</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                &#34;Mình làm văn phòng hay đau cổ vai gáy, ghé An Yên lần đầu mà ưng ngay. Anh Tuấn bấm huyệt rất đúng điểm, lực vừa phải, không gian yên tĩnh sạch sẽ.&#34;
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" role="switch" aria-checked="true" onclick="toggleStatus(this)" class="inline-flex items-center gap-2 min-h-[48px] px-2">
+                <span class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-light-primary transition-colors">
+                  <span class="toggle-thumb inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform"></span>
+                </span>
+                <span class="toggle-label font-label text-label-md text-light-primary" data-design-text-token="label-md">Hiển thị</span>
+              </button>
+              <button type="button" onclick="openReviewModal(&#39;Chị Minh Anh&#39;, 5, &#39;Mình làm văn phòng hay đau cổ vai gáy, ghé An Yên lần đầu mà ưng ngay. Anh Tuấn bấm huyệt rất đúng điểm, lực vừa phải, không gian yên tĩnh sạch sẽ.&#39;)" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Sửa</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container text-terracotta-deep font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-md">Xóa</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Anh Quốc Bảo</h3>
+                <div class="flex items-center gap-0.5 text-terracotta" aria-label="5 trên 5 sao">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">25/11/2026</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                &#34;Giá niêm yết rõ ràng, không chèo kéo. Sau buổi đá nóng 90 phút ngủ rất sâu. Chắc chắn sẽ dẫn ba mẹ qua trải nghiệm.&#34;
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" role="switch" aria-checked="true" onclick="toggleStatus(this)" class="inline-flex items-center gap-2 min-h-[48px] px-2">
+                <span class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-light-primary transition-colors">
+                  <span class="toggle-thumb inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform"></span>
+                </span>
+                <span class="toggle-label font-label text-label-md text-light-primary" data-design-text-token="label-md">Hiển thị</span>
+              </button>
+              <button type="button" onclick="openReviewModal(&#39;Anh Quốc Bảo&#39;, 5, &#39;Giá niêm yết rõ ràng, không chèo kéo. Sau buổi đá nóng 90 phút ngủ rất sâu. Chắc chắn sẽ dẫn ba mẹ qua trải nghiệm.&#39;)" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Sửa</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container text-terracotta-deep font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-md">Xóa</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cô Thanh Hương</h3>
+                <div class="flex items-center gap-0.5 text-terracotta" aria-label="5 trên 5 sao">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">18/11/2026</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                &#34;Các bạn KTV rất lễ phép và tận tâm, hỏi thăm lực tay liên tục. Phòng có mùi tinh dầu sả gừng dễ chịu lắm.&#34;
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" role="switch" aria-checked="true" onclick="toggleStatus(this)" class="inline-flex items-center gap-2 min-h-[48px] px-2">
+                <span class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-light-primary transition-colors">
+                  <span class="toggle-thumb inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform"></span>
+                </span>
+                <span class="toggle-label font-label text-label-md text-light-primary" data-design-text-token="label-md">Hiển thị</span>
+              </button>
+              <button type="button" onclick="openReviewModal(&#39;Cô Thanh Hương&#39;, 5, &#39;Các bạn KTV rất lễ phép và tận tâm, hỏi thăm lực tay liên tục. Phòng có mùi tinh dầu sả gừng dễ chịu lắm.&#39;)" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Sửa</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container text-terracotta-deep font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-md">Xóa</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- ADD / EDIT REVIEW MODAL WITH STAR PICKER -->
+    <div id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-page-margin bg-forest-green/40">
+      <div class="w-full max-w-lg bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="review-modal-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Thêm đánh giá khách hàng</h2>
+          <button type="button" onclick="closeReviewModal()" aria-label="Đóng hộp thoại" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-light-surface text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[22px]">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="review-author" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tên khách hàng</label>
+          <input id="review-author" type="text" placeholder="Ví dụ: Chị Minh Anh" class="w-full min-h-[48px] px-3.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Số sao</span>
+          <div id="star-picker" class="flex items-center gap-1" role="radiogroup" aria-label="Chọn số sao">
+            <button type="button" onclick="setStars(1)" class="w-11 h-11 rounded-lg hover:bg-light-surface text-terracotta" aria-label="1 sao"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+            <button type="button" onclick="setStars(2)" class="w-11 h-11 rounded-lg hover:bg-light-surface text-terracotta" aria-label="2 sao"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+            <button type="button" onclick="setStars(3)" class="w-11 h-11 rounded-lg hover:bg-light-surface text-terracotta" aria-label="3 sao"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+            <button type="button" onclick="setStars(4)" class="w-11 h-11 rounded-lg hover:bg-light-surface text-terracotta" aria-label="4 sao"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+            <button type="button" onclick="setStars(5)" class="w-11 h-11 rounded-lg hover:bg-light-surface text-terracotta" aria-label="5 sao"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="review-content" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nội dung đánh giá</label>
+          <textarea id="review-content" rows="3" placeholder="Nhập lời nhận xét của khách hàng..." class="w-full p-3.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md"></textarea>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nên giữ nguyên câu chữ chân thật từ tin nhắn Zalo hoặc Google Maps.</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeReviewModal()" class="min-h-[48px] px-gutter-lg rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Hủy</button>
+          <button type="button" onclick="closeReviewModal()" class="min-h-[48px] px-gutter-xl rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Lưu đánh giá</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleStatus(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const track = btn.querySelector('.toggle-track');
+      const thumb = btn.querySelector('.toggle-thumb');
+      const label = btn.querySelector('.toggle-label');
+      if (next) {
+        track.classList.remove('bg-light-outline');
+        track.classList.add('bg-light-primary');
+        thumb.classList.remove('translate-x-1');
+        thumb.classList.add('translate-x-6');
+        label.textContent = 'Hiển thị';
+        label.classList.remove('text-light-on-surface-variant');
+        label.classList.add('text-light-primary');
+      } else {
+        track.classList.remove('bg-light-primary');
+        track.classList.add('bg-light-outline');
+        thumb.classList.remove('translate-x-6');
+        thumb.classList.add('translate-x-1');
+        label.textContent = 'Ẩn';
+        label.classList.remove('text-light-primary');
+        label.classList.add('text-light-on-surface-variant');
+      }
+    }
+
+    const reviewModal = document.getElementById('review-modal');
+    const modalTitle = document.getElementById('review-modal-title');
+    const authorInput = document.getElementById('review-author');
+    const contentInput = document.getElementById('review-content');
+    const starBtns = document.querySelectorAll('#star-picker button span');
+
+    function setStars(count) {
+      starBtns.forEach((span, idx) => {
+        span.style.fontVariationSettings = idx < count ? "'FILL' 1" : "'FILL' 0";
+      });
+    }
+
+    function openReviewModal(author, stars, content) {
+      modalTitle.textContent = author ? 'Sửa đánh giá khách hàng' : 'Thêm đánh giá khách hàng';
+      authorInput.value = author || '';
+      contentInput.value = content || '';
+      setStars(stars || 5);
+      reviewModal.classList.remove('hidden');
+      reviewModal.classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      reviewModal.classList.add('hidden');
+      reviewModal.classList.remove('flex');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const sidebar = document.getElementById('admin-sidebar');
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+      sidebar.classList.toggle('z-50');
+      sidebar.classList.toggle('shadow-xl');
+    });
+  </script>
+
+
+</body></html>

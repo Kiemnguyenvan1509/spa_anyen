@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ &amp; Đặt lịch – Massage Khiếm Thị An Yên</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#6B8F71',
+        'sage-deep': '#44664B',
+        'sage-tint': '#E8EFE9',
+        'forest-green': '#2F4A3A',
+        'warm-cream': '#FAF6EF',
+        'soft-beige': '#EFE6D8',
+        'terracotta': '#B9773E',
+        'terracotta-deep': '#8A501A',
+        'zalo-blue': '#0068FF',
+        'zalo-blue-hover': '#0055D4',
+        'light-primary': '#2F4A3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE9',
+        'light-on-primary-container': '#15371F',
+        'light-secondary': '#8A501A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE6D8',
+        'light-on-secondary-container': '#2F1500',
+        'light-surface': '#FAF6EF',
+        'light-on-surface': '#2F4A3A',
+        'light-on-surface-variant': '#484742',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E6E2DB',
+        'light-outline': '#797771',
+        'light-outline-variant': '#DDD4C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+        <a href="../home-desktop/TrangChuDesktop.html" class="inline-flex items-center gap-gutter-sm min-h-[48px] rounded-md px-1">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-primary" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">An Yên</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Massage Khiếm Thị</span>
+          </span>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home-desktop/TrangChuDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Trang chủ</a>
+          <a href="../services-desktop/DichVuDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Dịch vụ</a>
+          <a href="../pricing-desktop/BangGiaDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Bảng giá</a>
+          <a href="../team-desktop/DoiNguKTVDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Đội ngũ KTV</a>
+          <a href="../gallery-desktop/ThuVienDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Thư viện</a>
+          <a href="../blog-desktop/BlogDesktop.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-2" data-design-text-token="label-md">Blog</a>
+          <a href="#lien-he-dat-lich" class="font-label text-label-md text-light-primary py-2 border-b-2 border-light-primary" data-design-text-token="label-md">Liên hệ</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="tel:0399260637" class="hidden md:inline-flex items-center gap-gutter-xs min-h-[48px] px-3 rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-md">0399 260 637</span>
+          </a>
+          <a href="https://zalo.me/0399260637" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-2.5 rounded-full bg-zalo-blue hover:bg-zalo-blue-hover text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Đặt lịch qua Zalo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="lien-he-dat-lich" class="flex-1">
+
+      <!-- PAGE HEADER BAND -->
+      <section class="bg-light-surface-container border-b border-light-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-sm">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant">
+            <a href="../home-desktop/TrangChuDesktop.html" class="hover:text-light-primary" data-design-text-token="label-md">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-primary" data-design-text-token="label-md">Liên hệ</span>
+          </nav>
+
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Liên hệ &amp; Đặt lịch</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              An Yên không sử dụng biểu mẫu phức tạp. Bạn chỉ cần nhắn Zalo hoặc gọi trực tiếp để được giữ lịch và tư vấn liệu trình phù hợp nhất.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREE LARGE ACTION CARDS -->
+      <section aria-labelledby="kenh-lien-he-heading" class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl pt-section pb-gutter-xl">
+        <h2 id="kenh-lien-he-heading" class="sr-only">Các kênh liên hệ trực tiếp</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: Nhắn Zalo -->
+          <article class="bg-light-surface-container-low border-2 border-zalo-blue rounded-xl p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-zalo-blue text-light-on-primary" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[28px]">chat</span>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Nhanh nhất</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nhắn Zalo</h3>
+                <p class="font-title text-title-lg text-zalo-blue tabular-nums" data-design-text-token="title-lg">0399 260 637</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Phản hồi trong vài phút. Thuận tiện để chọn khung giờ, chọn KTV và nhận tư vấn liệu trình.
+                </p>
+              </div>
+            </div>
+            <a href="https://zalo.me/0399260637" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-gutter-lg py-3 rounded-full bg-zalo-blue hover:bg-zalo-blue-hover text-light-on-primary font-label text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">Mở Zalo</span>
+            </a>
+          </article>
+
+          <!-- Card 2: Gọi điện -->
+          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-light-primary-container text-light-primary" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[28px]">call</span>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">09:00 – 22:00</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gọi điện</h3>
+                <p class="font-title text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">0399 260 637</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Gọi trực tiếp cho quầy lễ tân khi bạn cần đặt lịch gấp trong ngày hoặc hỏi đường đến spa.
+                </p>
+              </div>
+            </div>
+            <a href="tel:0399260637" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-gutter-lg py-3 rounded-full bg-light-primary hover:bg-sage-deep text-light-on-primary font-label text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Gọi ngay</span>
+            </a>
+          </article>
+
+          <!-- Card 3: Facebook Messenger -->
+          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-light-secondary-container text-light-on-secondary-container" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[28px]">forum</span>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Fanpage chính thức</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Facebook Messenger</h3>
+                <p class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">@massageanyen</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Nhắn tin qua trang Facebook của An Yên để xem ưu đãi mới và đặt lịch cùng bạn bè, người thân.
+                </p>
+              </div>
+            </div>
+            <a href="https://m.me/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-gutter-lg py-3 rounded-full bg-light-surface-container hover:bg-light-surface-container-high border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Nhắn tin</span>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- INFO BLOCK + GOOGLE MAPS PLACEHOLDER -->
+      <section class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Left Column: Info Block -->
+          <div class="lg:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg justify-between">
+            <div class="flex flex-col gap-gutter-lg">
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Thông tin địa điểm</h2>
+
+              <!-- Address + Parking -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-light-primary-container text-light-primary shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-[22px]">location_on</span>
+                  </span>
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Địa chỉ</span>
+                    <p class="font-title text-title-md text-light-on-surface text-pretty" data-design-text-token="title-md">111C Hoa Lan, phường Cầu Kiệu, TP.HCM (Phú Nhuận cũ)</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">two_wheeler</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Có chỗ để xe máy rộng rãi, miễn phí ngay trước cửa spa</span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-light-surface-container text-light-primary shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-[22px]">mail</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Email</span>
+                    <a href="mailto:lienhe@massageanyen.vn" class="font-body text-body-md text-light-primary hover:underline" data-design-text-token="body-md">lienhe@massageanyen.vn</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Opening Hours Table by Day -->
+              <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">schedule</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Giờ mở cửa</h3>
+                </div>
+                <table class="w-full text-left border-collapse">
+                  <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                    <tr>
+                      <td class="py-2 text-light-on-surface-variant" data-design-text-token="body-sm">Thứ Hai – Thứ Sáu</td>
+                      <td class="py-2 text-right font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">09:00 – 21:30</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 text-light-on-surface-variant" data-design-text-token="body-sm">Thứ Bảy</td>
+                      <td class="py-2 text-right font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">09:00 – 22:00</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 text-light-on-surface-variant" data-design-text-token="body-sm">Chủ Nhật</td>
+                      <td class="py-2 text-right font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">09:00 – 22:00</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="font-body text-body-sm text-light-on-surface-variant pt-1" data-design-text-token="body-sm">Nhận lượt khách cuối trước giờ đóng cửa 60 phút.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Large Google Maps Embed Placeholder -->
+          <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="relative w-full min-h-[380px] flex-1 rounded-lg bg-light-surface-container border border-light-outline-variant overflow-hidden flex items-center justify-center">
+              <!-- Stylized Neighborhood Map Grid -->
+              <svg class="absolute inset-0 w-full h-full text-light-outline-variant" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="500" fill="#EFE6D8"></rect>
+                <path d="M0 140 L800 140 M0 310 L800 310 M180 0 L180 500 M440 0 L440 500 M650 0 L650 500" stroke="#DDD4C4" stroke-width="18" fill="none"></path>
+                <path d="M180 230 L650 230" stroke="#FAF6EF" stroke-width="24" fill="none"></path>
+                <path d="M440 60 L440 440" stroke="#FAF6EF" stroke-width="28" fill="none"></path>
+                <circle cx="440" cy="230" r="95" fill="#E8EFE9" opacity="0.7"></circle>
+              </svg>
+
+              <!-- Street Labels -->
+              <div class="absolute top-6 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shadow-sm">
+                <span data-design-text-token="label-sm">Khu Phan Xích Long · Phú Nhuận</span>
+              </div>
+              <div class="absolute bottom-24 left-10 px-2.5 py-1 rounded-md bg-light-surface-container-low/90 font-label text-label-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-sm">Đường Hoa Phượng</span>
+              </div>
+              <div class="absolute top-24 right-10 px-2.5 py-1 rounded-md bg-light-surface-container-low/90 font-label text-label-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-sm">Đường Hoa Sứ</span>
+              </div>
+
+              <!-- Location Pin Card -->
+              <div class="relative z-10 flex flex-col items-center gap-3">
+                <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl px-5 py-3.5 shadow-md flex items-center gap-3 max-w-xs">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-[24px]">spa</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Massage Khiếm Thị An Yên</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">111C Hoa Lan, P. Cầu Kiệu</span>
+                  </div>
+                </div>
+                <span class="w-4 h-4 rounded-full bg-light-primary border-4 border-light-surface-container-low shadow-md" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Cách ngã tư Phan Xích Long – Hoa Lan khoảng 150m, hẻm yên tĩnh dễ tìm.
+              </p>
+              <a href="https://maps.google.com/?q=111C+Hoa+Lan+Phu+Nhuan+TP+HCM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-lg py-2.5 rounded-full bg-light-primary hover:bg-sage-deep text-light-on-primary font-label text-label-lg shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-lg">Chỉ đường</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SMALL FAQ -->
+      <section class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl py-section">
+        <div class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-2 text-center">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Câu hỏi thường gặp</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Một vài thông tin nhỏ giúp bạn yên tâm hơn trước khi ghé An Yên.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- FAQ 1 -->
+            <details open class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm group">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[48px]">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Có cần đặt trước không?</span>
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-3 border-t border-light-outline-variant mt-2 text-pretty" data-design-text-token="body-md">
+                An Yên khuyến khích bạn nhắn Zalo hoặc gọi trước 1–2 tiếng (đặc biệt vào buổi tối và cuối tuần) để chúng tôi sắp xếp sẵn phòng ấm và kỹ thuật viên phù hợp, bạn không phải chờ đợi. Nếu ghé đột xuất, spa vẫn sẵn lòng đón tiếp khi còn phòng trống.
+              </p>
+            </details>
+
+            <!-- FAQ 2 -->
+            <details class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm group">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[48px]">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Spa có phục vụ nữ không?</span>
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-3 border-t border-light-outline-variant mt-2 text-pretty" data-design-text-token="body-md">
+                Có ạ. An Yên phục vụ cả khách nam, khách nữ, gia đình và người lớn tuổi. Spa có đội ngũ kỹ thuật viên nữ giàu kinh nghiệm và bố trí phòng riêng kín đáo, sạch sẽ để khách nữ hoàn toàn thoải mái.
+              </p>
+            </details>
+
+            <!-- FAQ 3 -->
+            <details class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm group">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[48px]">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Thanh toán bằng hình thức nào?</span>
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-3 border-t border-light-outline-variant mt-2 text-pretty" data-design-text-token="body-md">
+                Bạn có thể thanh toán trực tiếp tại quầy sau khi hoàn tất liệu trình bằng tiền mặt, chuyển khoản ngân hàng hoặc quét mã VietQR. Giá dịch vụ được niêm yết rõ ràng, không phát sinh phụ phí.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-green text-light-on-primary pt-section pb-24">
+      <div class="max-w-[1240px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col sm:flex-row justify-between gap-4 font-body text-body-sm text-light-primary-container">
+        <p data-design-text-token="body-sm">© 2026 Massage Khiếm Thị An Yên · 111C Hoa Lan, P. Cầu Kiệu, TP.HCM</p>
+        <p class="tabular-nums" data-design-text-token="body-sm">Hotline / Zalo: 0399 260 637</p>
+      </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5">
+      <a href="https://m.me/" aria-label="Nhắn Messenger" class="inline-flex items-center gap-2 min-h-[48px] px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface shadow-md">
+        <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm hidden sm:inline" data-design-text-token="label-sm">Messenger</span>
+      </a>
+      <a href="tel:0399260637" aria-label="Gọi ngay" class="inline-flex items-center gap-2 min-h-[48px] px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary shadow-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gọi ngay</span>
+      </a>
+      <a href="https://zalo.me/0399260637" aria-label="Đặt lịch qua Zalo" class="inline-flex items-center gap-2 min-h-[52px] px-4 py-2.5 rounded-full bg-zalo-blue text-light-on-primary shadow-lg">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Zalo</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>

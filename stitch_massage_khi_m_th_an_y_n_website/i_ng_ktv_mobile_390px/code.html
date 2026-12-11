@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đội ngũ kỹ thuật viên – Mobile (390px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#6B8F71',
+        'sage-deep': '#44664B',
+        'sage-tint': '#E8EFE9',
+        'forest-green': '#2F4A3A',
+        'warm-cream': '#FAF6EF',
+        'soft-beige': '#EFE6D8',
+        'terracotta': '#B9773E',
+        'terracotta-deep': '#8A501A',
+        'zalo-blue': '#0068FF',
+        'zalo-blue-hover': '#0055D4',
+        'light-primary': '#2F4A3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE9',
+        'light-on-primary-container': '#15371F',
+        'light-secondary': '#8A501A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE6D8',
+        'light-on-secondary-container': '#2F1500',
+        'light-surface': '#FAF6EF',
+        'light-on-surface': '#2F4A3A',
+        'light-on-surface-variant': '#484742',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E6E2DB',
+        'light-outline': '#797771',
+        'light-outline-variant': '#DDD4C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin min-h-[72px] flex items-center justify-between gap-2">
+        <a href="../home-mobile/TrangChuMobile.html" class="inline-flex items-center gap-2 min-h-[48px] shrink-0 rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-primary" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface leading-tight whitespace-nowrap" data-design-text-token="title-lg">An Yên</span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://zalo.me/0399260637" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 py-2 rounded-full bg-zalo-blue text-light-on-primary font-label text-label-sm whitespace-nowrap shadow-sm">
+            <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chat</span>
+            <span class="whitespace-nowrap" data-design-text-token="label-sm">Đặt lịch Zalo</span>
+          </a>
+          <button type="button" aria-label="Mở menu điều hướng" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO -->
+      <section class="bg-light-surface-container px-page-margin py-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Những đôi tay có ‘mắt’</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Đội ngũ kỹ thuật viên khiếm thị được đào tạo bài bản, tận tâm với từng khách hàng.
+          </p>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLCsJ5l_Eh4tWIUR_xGlZmczoBASjV5Dby4e3-4rQxK5lGQxN_z8JTA0_uBbUY-iGno0aXYQb2hvl6cDafRJpke_b7mlslJS2fU4DYndjNUJxAtzh_HUkNFC5gLUp3AtVsctEQi_z1WUSA5wMpmARDpyS77LxrjDH_4ygnFWfcenqBRcnpbdudkVoIinPj_8AqNUAdszNiOoIufNI60ocCZwbHKX4uLFlrfu9SYTpX8KZh4w" alt="Đội ngũ kỹ thuật viên An Yên" class="w-full aspect-[16/10] object-cover rounded-xl border border-light-outline-variant">
+        </div>
+      </section>
+
+      <!-- CÂU CHUYỆN AN YÊN -->
+      <section class="px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Câu chuyện An Yên</h2>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtDsQ2d_ivG2rZnsn3yzWglw5-rtdXita2p2PZag3u9zRfuhaVQbpbn1Iu62jjKThodakvuO-u8yJf35jyfR1YAQns46Pi9zs8Pf5epw2YSyDOTk1UQIrlrH8PQl5oYgiAOkUCYaYi3F935udsbqH6hrQfpalbLb6L1DoUSh2cOVjVFZLXlHPxNEMmOtTUdzdAOrCba6qfhAmBLvm2_ImPq-BuIGO8nCETOE5xT0Zuq_rdqqEHzEEo3usw" alt="Kỹ thuật viên An Yên" class="w-full aspect-[4/3] object-cover rounded-xl border border-light-outline-variant">
+        <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+          An Yên ra đời với mong muốn mang lại sức khỏe, sự thư giãn cho khách hàng và tạo công việc ổn định, tự chủ cho người khiếm thị bằng chính tay nghề chân chính.
+        </p>
+      </section>
+
+      <!-- GIÁ TRỊ CỦA CHÚNG TÔI -->
+      <section class="bg-light-surface-container px-page-margin py-gutter-xl">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface mb-gutter-md" data-design-text-token="headline-lg-mobile">Giá trị của chúng tôi</h2>
+        <div class="flex flex-col gap-3">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary mt-0.5" aria-hidden="true">favorite</span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tận tâm</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lắng nghe từng phản hồi về lực tay và vùng đau mỏi.</p>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary mt-0.5" aria-hidden="true">workspace_premium</span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chuyên nghiệp</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Đào tạo bài bản, tác phong chuẩn mực, phòng sạch sẽ.</p>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary mt-0.5" aria-hidden="true">verified</span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Minh bạch</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Giá niêm yết rõ ràng, đủ phút, không phát sinh.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THERAPIST GRID -->
+      <section class="px-page-margin py-gutter-xl">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface mb-gutter-md" data-design-text-token="headline-lg-mobile">Gặp gỡ các kỹ thuật viên</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbKmFi1DSz5qn7J7Q6adHgmv1k-HGyNmCEDjxV19KHvaTX39NPZZAcLMBqkdFeybbwfHoPlDR1pofcmzNoe_pb94fhDH0WTSb7i9hDHmIqOXzSRoPuudVYs7SCuDeW8gAIpHTCrCu8lZc2WEAu3OA-aynisuizSyY8X3qziRZ1bdRm8Y_JcGsjz9GTPi1QRZNsgPAV2a09oRyBbq3LOBzIaG83rvWmVqwSAsPYLMw2" alt="Anh Minh Tuấn" class="w-full aspect-square object-cover rounded-lg">
+            <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Đã qua đào tạo chuyên môn</span>
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Anh Minh Tuấn</h3>
+            <p class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Kinh nghiệm: 9 năm · Bấm huyệt, Cổ vai gáy</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">“Mỗi điểm cơ căng đều có câu chuyện riêng.”</p>
+          </article>
+
+          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrATwRca7CHt3-AnU-UU0hzNBOAY1zgZ8ASg1023veGRDUQ0d7wVkMg6j3ViQojR-4tlJVwGa5hjmP5xOA4_IT77YEKVKtquILKo4BfHfFs4tOUbWSpHH9fGfN5olLZbUT07HfbBMf5gR_7daQTooNNKgM9bFJN3wqDUvXVFIxj80k7HtNYrihjVeu5DzmoWlXVQxbtB2RsY6rx8V5claIlS-j265miF_UHdods_Vlyi" alt="Chị Thu Hà" class="w-full aspect-square object-cover rounded-lg">
+            <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Đã qua đào tạo chuyên môn</span>
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Chị Thu Hà</h3>
+            <p class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Kinh nghiệm: 7 năm · Body thư giãn, Đá nóng</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">“Lực tay êm và đều giúp khách thả lỏng tâm trí.”</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHỨNG NHẬN & ĐÀO TẠO -->
+      <section class="bg-light-surface-container px-page-margin py-gutter-xl">
+        <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-md" data-design-text-token="headline-md">Chứng nhận &amp; đào tạo</h2>
+        <div class="flex gap-3 overflow-x-auto pb-2">
+          <div class="min-w-[220px] bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col items-center text-center gap-1.5">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">workspace_premium</span>
+            <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chứng chỉ Bấm huyệt</span>
+          </div>
+          <div class="min-w-[220px] bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col items-center text-center gap-1.5">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">school</span>
+            <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Trị liệu Cổ – Vai – Gáy</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BAND -->
+      <section class="bg-sage-deep text-light-on-primary px-page-margin py-section text-center">
+        <div class="flex flex-col items-center gap-3">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-primary text-balance" data-design-text-token="headline-lg-mobile">Hãy để đôi tay của chúng tôi chăm sóc bạn</h2>
+          <a href="https://zalo.me/0399260637" class="inline-flex items-center justify-center gap-2 min-h-[52px] w-full rounded-full bg-zalo-blue text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span>Đặt lịch qua Zalo</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-green text-light-on-primary px-page-margin pt-section pb-24">
+      <div class="flex flex-col gap-2 font-body text-body-sm text-light-primary-container">
+        <p class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Massage Khiếm Thị An Yên</p>
+        <p data-design-text-token="body-sm">111C Hoa Lan, phường Cầu Kiệu, TP.HCM · 0399 260 637</p>
+        <p data-design-text-token="body-sm">© 2026 Massage Khiếm Thị An Yên</p>
+      </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2">
+      <a href="https://m.me/" aria-label="Nhắn Messenger" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary shadow-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+      </a>
+      <a href="tel:0399260637" aria-label="Gọi ngay" class="inline-flex items-center gap-1.5 min-h-[48px] px-3.5 rounded-full bg-light-primary text-light-on-primary shadow-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gọi ngay</span>
+      </a>
+      <a href="https://zalo.me/0399260637" aria-label="Đặt lịch qua Zalo" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-zalo-blue text-light-on-primary shadow-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Zalo</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>

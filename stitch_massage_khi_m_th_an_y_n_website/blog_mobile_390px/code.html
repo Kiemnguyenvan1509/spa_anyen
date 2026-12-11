@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiến thức sức khỏe – Mobile (390px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#6B8F71',
+        'sage-deep': '#44664B',
+        'sage-tint': '#E8EFE9',
+        'forest-green': '#2F4A3A',
+        'warm-cream': '#FAF6EF',
+        'soft-beige': '#EFE6D8',
+        'terracotta': '#B9773E',
+        'terracotta-deep': '#8A501A',
+        'zalo-blue': '#0068FF',
+        'zalo-blue-hover': '#0055D4',
+        'light-primary': '#2F4A3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EFE9',
+        'light-on-primary-container': '#15371F',
+        'light-secondary': '#8A501A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE6D8',
+        'light-on-secondary-container': '#2F1500',
+        'light-surface': '#FAF6EF',
+        'light-on-surface': '#2F4A3A',
+        'light-on-surface-variant': '#484742',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E6E2DB',
+        'light-outline': '#797771',
+        'light-outline-variant': '#DDD4C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin min-h-[72px] flex items-center justify-between gap-2">
+        <a href="../home-mobile/TrangChuMobile.html" class="inline-flex items-center gap-2 min-h-[48px] shrink-0 rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-primary" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface leading-tight whitespace-nowrap" data-design-text-token="title-lg">An Yên</span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://zalo.me/0399260637" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 py-2 rounded-full bg-zalo-blue text-light-on-primary font-label text-label-sm whitespace-nowrap shadow-sm">
+            <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">chat</span>
+            <span class="whitespace-nowrap" data-design-text-token="label-sm">Đặt lịch Zalo</span>
+          </a>
+          <button type="button" aria-label="Mở menu điều hướng" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HEADER BAND -->
+      <section class="bg-light-surface-container border-b border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-3">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Kiến thức sức khỏe</h1>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5" aria-hidden="true">search</span>
+          <input type="search" placeholder="Tìm kiếm bài viết..." aria-label="Tìm kiếm bài viết" class="w-full min-h-[48px] pl-10 pr-4 rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Tất cả</button>
+          <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Massage</button>
+          <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Trị liệu</button>
+          <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Sống khỏe</button>
+        </div>
+      </section>
+
+      <!-- FEATURED + LIST -->
+      <section class="px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../blog-article-mobile/BaiVietMobile.html" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSr9PhY4f9L_m0BMZAwwiNs-OJF1msKeo8kglbFpJWFueHtdS3PsixuN3Y4z7OX1K5oa8tErYMcwkStTwRt7WctBtxJ9tq1eMpyIYM8A8zGB5ut6tiTS5raCO-ia2PlvwymIXFlXPt6KbSiKjwqXCEkZ0wcFuAgf8HQmPtEGblHa2bEQYnM2LNepQi5SMLsUwwb8rwhBoKLjg1idtMACG0w7lpvZH34eahB7wvn6g-YMnD" alt="5 cách giảm đau cổ vai gáy cho dân văn phòng" class="w-full aspect-[4/3] object-cover">
+          <div class="p-gutter-md flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Nổi bật · Trị liệu</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">5 cách giảm đau cổ vai gáy cho dân văn phòng</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">5 thói quen đơn giản giúp bảo vệ cột sống cổ khi ngồi máy tính 8 tiếng mỗi ngày.</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10/12/2026 · 5 phút đọc</span>
+          </div>
+        </a>
+
+        <a href="../blog-article-mobile/BaiVietMobile.html" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBYzcdG79WyiGfl3_prZt_wpms89oNPN9_o5XdeGZEnETrIU0Irp7glohFw2KeDeauff_7JK-eBlMk85uIXURSUx4pMrVXGK2OziD3r-l2rkNdb-9mpdNaAxj7tOL_ThQcZkebMsoPoBA4fYNDyHjLBnxUsi2eUHi7pebsuG8yLirLZZeo98AqshBsocgrnLGEf5d3awmCCl51eSdeKWLTei1N6BU1xbiNRk2EkxmtpVsyFCVi8448gkY" alt="Giác hơi có tác dụng gì?" class="w-full aspect-[4/3] object-cover rounded-lg">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Trị liệu</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Giác hơi có tác dụng gì? Ai không nên giác hơi</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hiểu đúng về giác hơi đả thông kinh lạc và các lưu ý an toàn.</p>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">08/12/2026 · 4 phút đọc</span>
+        </a>
+
+        <a href="../blog-article-mobile/BaiVietMobile.html" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuc-QKGDCBkpYy1T4zk6Sd7tbN4guH_GYxKwqJwB26kdara8VHkDZOafkEk972N1eGTK-WUChvvwzH-Mo7m9mQ6FQASOMLB-dQ5VtEdbgWHkWQaoYa9pG5456wlZwNZpxGQdluKLwuhaZ4hLBZN2U8z0LCz2UDAZ0ABpi43N_eYcVO4YIMr4CW1f166FWSowqqNCaEsHXZoJsrZLrfDCRxMJFP33YDMIfEEYDRpZuEuvlYQzKZ" alt="Đá nóng trị liệu" class="w-full aspect-[4/3] object-cover rounded-lg">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Massage</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Đá nóng trị liệu – bí quyết thư giãn sâu</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nhiệt ấm từ đá bazan tự nhiên giúp làm mềm các bó cơ căng cứng.</p>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">02/12/2026 · 4 phút đọc</span>
+        </a>
+
+        <!-- Pagination -->
+        <nav aria-label="Phân trang" class="flex items-center justify-center gap-2 pt-2">
+          <button type="button" aria-current="page" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+          <button type="button" class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+          <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Sau</button>
+        </nav>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-green text-light-on-primary px-page-margin pt-section pb-24">
+      <div class="flex flex-col gap-2 font-body text-body-sm text-light-primary-container">
+        <p class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Massage Khiếm Thị An Yên</p>
+        <p data-design-text-token="body-sm">111C Hoa Lan, phường Cầu Kiệu, TP.HCM · 0399 260 637</p>
+        <p data-design-text-token="body-sm">© 2026 Massage Khiếm Thị An Yên</p>
+      </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2">
+      <a href="https://m.me/" aria-label="Nhắn Messenger" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary shadow-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+      </a>
+      <a href="tel:0399260637" aria-label="Gọi ngay" class="inline-flex items-center gap-1.5 min-h-[48px] px-3.5 rounded-full bg-light-primary text-light-on-primary shadow-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gọi ngay</span>
+      </a>
+      <a href="https://zalo.me/0399260637" aria-label="Đặt lịch qua Zalo" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full bg-zalo-blue text-light-on-primary shadow-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Zalo</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>
