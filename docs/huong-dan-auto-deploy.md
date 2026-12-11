@@ -61,16 +61,16 @@ pm2 start webhook-server.cjs --name massage-anyen-webhook && pm2 save
 Chạy được rồi thì xoá bản cũ: `rm -rf src.tar-old massage-anyen-src.tgz`.
 
 ## Bước 3. Mở đường dẫn webhook trên Nginx
-aaPanel → Website → Proxy Project → `spakhiemthianyen.com` → **Config file**, thêm vào giữa `#SERVER-BLOCK START` và `#SERVER-BLOCK END` (cạnh khối Storage đã có):
+aaPanel → Website → Proxy Project → `spakhiemthianyen.com` → **Config file** → tab **Customized Configuration Files** (file chính bị khoá, không sửa được), dán thêm:
 ```nginx
-    # Webhook GitHub → auto-deploy
-    location = /hooks/deploy {
-        limit_except POST { deny all; }
-        proxy_pass http://127.0.0.1:9010;
-        client_max_body_size 5m;
-    }
+# Webhook GitHub -> auto-deploy
+location = /hooks/deploy {
+    limit_except POST { deny all; }
+    proxy_pass http://127.0.0.1:9010;
+    client_max_body_size 5m;
+}
 ```
-Save, rồi kiểm tra: `/www/server/nginx/sbin/nginx -t && /www/server/nginx/sbin/nginx -s reload`.
+Bấm **Save** (aaPanel tự kiểm tra cú pháp và nạp lại Nginx).
 Thử: `curl -s -X POST https://spakhiemthianyen.com/hooks/deploy` → phải ra `Bad signature`.
 
 ## Bước 4. Tạo webhook trên GitHub

@@ -16,7 +16,7 @@ Kiến trúc: Nginx (aaPanel, *Proxy Project*) → Next.js chạy bằng PM2 ở
 ## Trạng thái (11/12/2026)
 - [x] Source đã upload, build thành công, PM2 chạy `massage-anyen` (đã `pm2 save`, `pm2-root` tự khởi động cùng VPS).
 - [x] aaPanel → Website → **Proxy Project** `spakhiemthianyen.com` + `www` → `http://127.0.0.1:3010`.
-- [x] Thêm `location` ảnh Storage trong khối `#SERVER-BLOCK` của file Nginx (chỉ cho GET/HEAD).
+- [x] `location` ảnh Storage (chỉ GET/HEAD) đặt trong aaPanel → site → Config file → tab **Customized Configuration Files** (file chính bị aaPanel khoá và có thể bị ghi đè). Nội dung: `deploy/nginx-spakhiemthianyen.conf`.
 - [x] **DNS**: tên miền mua ở P.A Việt Nam, cần thêm bản ghi `A` `@` và `www` → `157.10.200.113`.
 - [x] **SSL** (cấp 11/12/2026, hết hạn 11/03/2027, aaPanel tự gia hạn), Force HTTPS đã bật: khi DNS chạy, aaPanel → Website → Proxy Project → site → **SSL** → Let's Encrypt → tích 2 tên miền → Apply → bật **Force HTTPS**.
 - [ ] Kiểm tra sau deploy (cuối file).
