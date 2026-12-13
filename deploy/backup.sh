@@ -4,7 +4,7 @@
 #   db-massage_anyen.sql.gz      – toàn bộ schema massage_anyen (cấu trúc + dữ liệu + quyền)
 #   storage-meta.sql.gz          – dòng storage.buckets / storage.objects của bucket massage-anyen-media
 #   storage-massage-anyen-media.tar.gz – file ảnh thật trong bucket
-#   config.tar.gz                – .env.production, webhook secret, PM2, cấu hình Nginx của site
+#   config.tar.gz                – .env.production, PM2, script deploy, cấu hình Nginx của site
 #   INFO.txt                     – thời gian, commit đang chạy, dung lượng
 # Chỉ đụng tới dữ liệu của An Yên, không backup schema của khách hàng khác trên Supabase dùng chung.
 # Code không cần backup: nằm trên GitHub.
@@ -78,7 +78,7 @@ fi
 
 # 4. Cấu hình riêng của site
 CONFIG_ITEMS=()
-for f in "$APP_BASE/shared" "$APP_BASE/ecosystem.config.cjs" "$APP_BASE/auto-deploy.sh" "$APP_BASE/webhook-server.cjs"; do
+for f in "$APP_BASE/shared" "$APP_BASE/ecosystem.config.cjs" "$APP_BASE/auto-deploy.sh"; do
   [ -e "$f" ] && CONFIG_ITEMS+=("$f")
 done
 while IFS= read -r f; do CONFIG_ITEMS+=("$f"); done < <(find /www/server/panel/vhost/nginx -path "*$SITE*" 2>/dev/null)
