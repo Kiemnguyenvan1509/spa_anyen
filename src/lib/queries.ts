@@ -1,6 +1,6 @@
-// ĐỌC dữ liệu cho website công khai. Mỗi nhóm dữ liệu gắn một cache tag;
-// server action trong CMS gọi refreshSite(tag) (actions/common.ts) để trang cập nhật ngay sau khi lưu; ngoài ra tự làm mới mỗi 5 phút.
-import { unstable_cache } from "next/cache";
+// ĐỌC dữ liệu cho website công khai (luôn đọc mới từ Supabase khi dựng trang).
+// Trang HTML được cache 5 phút (ISR); refreshSite() trong actions/common.ts xoá cache trang ngay khi lưu trong CMS.
+import { cache } from "react";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import * as demo from "@/lib/data/demo";
@@ -26,22 +26,23 @@ export const TAGS = {
   posts: "posts",
 } as const;
 
-/** Chạy truy vấn có cache; chưa cấu hình Supabase thì trả dữ liệu mẫu. */
-function cached<T>(tag: string, key: string, demoValue: T, run: () => Promise<T>) {
+/**
+ * Chạy truy vấn; chưa cấu hình Supabase thì trả dữ liệu mẫu.
+ * KHÔNG dùng unstable_cache: lớp cache dữ liệu này từng giữ nội dung cũ sau khi lưu trong CMS
+ * (KTV thứ 5 không hiện, câu chuyện đã xoá vẫn hiện). React cache() chỉ gộp truy vấn trùng
+ * trong CÙNG một lượt dựng trang. Tốc độ vẫn nhờ cache trang HTML (ISR, 5 phút),
+ * và refreshSite() xoá cache trang đó ngay khi lưu.
+ */
+function cached<T>(_tag: string, key: string, demoValue: T, run: () => Promise<T>) {
   if (!isSupabaseConfigured) return async () => demoValue;
-  return unstable_cache(
-    async () => {
-      try {
-        return await run();
-      } catch (error) {
-        console.error(`[queries] ${key}:`, error);
-        return demoValue instanceof Array ? ([] as T) : demoValue;
-      }
-    },
-    [key],
-    // Làm mới tối đa mỗi giờ để bài viết hẹn giờ đăng tự xuất hiện.
-    { tags: [tag], revalidate: 300 },
-  );
+  return cache(async () => {
+    try {
+      return await run();
+    } catch (error) {
+      console.error(`[queries] ${key}:`, error);
+      return demoValue instanceof Array ? ([] as T) : demoValue;
+    }
+  });
 }
 
 async function rows<T>(query: PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T> {
