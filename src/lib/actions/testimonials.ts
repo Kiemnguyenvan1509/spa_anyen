@@ -1,9 +1,8 @@
 "use server";
 
-import { updateTag } from "next/cache";
 import { requireStaff } from "@/lib/auth";
 import { TAGS } from "@/lib/queries";
-import { bool, errorMessage, fail, int, logActivity, ok, text, type ActionState } from "./common";
+import { refreshSite, bool, errorMessage, fail, int, logActivity, ok, text, type ActionState } from "./common";
 
 export async function saveTestimonial(_: ActionState, fd: FormData): Promise<ActionState> {
   const { supabase, user } = await requireStaff();
@@ -19,7 +18,7 @@ export async function saveTestimonial(_: ActionState, fd: FormData): Promise<Act
       : await supabase.from("testimonials").insert(payload);
     if (error) throw new Error(error.message);
     await logActivity(supabase, user.id, id ? "update" : "create", "testimonials", `${id ? "Đã sửa" : "Đã thêm"} đánh giá của ${customer_name}`, id ?? undefined);
-    updateTag(TAGS.testimonials);
+    refreshSite(TAGS.testimonials);
     return ok(id ? "Đã lưu đánh giá." : "Đã thêm đánh giá.");
   } catch (e) {
     return fail(errorMessage(e));
@@ -32,7 +31,7 @@ export async function deleteTestimonial(fd: FormData) {
   if (!id) return;
   await supabase.from("testimonials").delete().eq("id", id);
   await logActivity(supabase, user.id, "delete", "testimonials", "Đã xóa một đánh giá", id);
-  updateTag(TAGS.testimonials);
+  refreshSite(TAGS.testimonials);
 }
 
 export async function toggleTestimonial(fd: FormData) {
@@ -40,5 +39,5 @@ export async function toggleTestimonial(fd: FormData) {
   const id = text(fd, "id");
   if (!id) return;
   await supabase.from("testimonials").update({ is_published: fd.get("value") === "true" }).eq("id", id);
-  updateTag(TAGS.testimonials);
+  refreshSite(TAGS.testimonials);
 }

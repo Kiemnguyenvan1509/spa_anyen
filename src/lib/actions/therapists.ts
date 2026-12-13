@@ -1,22 +1,22 @@
 "use server";
 
-import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { TAGS } from "@/lib/queries";
-import { bool, errorMessage, fail, int, logActivity, removeImages, text, uploadImage, type ActionState } from "./common";
+import { refreshSite, uploadSession, bool, errorMessage, fail, int, logActivity, removeImages, text, type ActionState } from "./common";
 
 export async function saveTherapist(_: ActionState, fd: FormData): Promise<ActionState> {
   const { supabase, user } = await requireStaff();
+  const up = uploadSession(supabase);
   const id = text(fd, "id");
   let savedId = id;
   try {
     const full_name = text(fd, "full_name");
     if (!full_name) return fail("Vui lòng nhập họ tên kỹ thuật viên.");
-    const avatar = await uploadImage(supabase, fd.get("avatar"), "therapists");
+    const avatar = await up.image(fd.get("avatar"), "therapists");
     const certs: string[] = [];
     for (const f of fd.getAll("certificates")) {
-      const p = await uploadImage(supabase, f, "therapists/certificates");
+      const p = await up.image(f, "therapists/certificates");
       if (p) certs.push(p);
     }
     const keepCerts = fd.getAll("keep_certificates").map(String);
@@ -34,17 +34,20 @@ export async function saveTherapist(_: ActionState, fd: FormData): Promise<Actio
       const { data: old } = await supabase.from("therapists").select("avatar_path, certificate_paths").eq("id", id).single();
       const { error } = await supabase.from("therapists").update({ ...payload, certificate_paths: [...keepCerts, ...certs] }).eq("id", id);
       if (error) throw new Error(error.message);
+      up.commit();
       const removed = (old?.certificate_paths ?? []).filter((p: string) => !keepCerts.includes(p));
       await removeImages(supabase, [avatar && old?.avatar_path, ...removed]);
       await logActivity(supabase, user.id, "update", "therapists", `Đã cập nhật KTV ${full_name}`, id);
     } else {
       const { data, error } = await supabase.from("therapists").insert({ ...payload, certificate_paths: certs }).select("id").single();
       if (error) throw new Error(error.message);
+      up.commit();
       savedId = data.id;
       await logActivity(supabase, user.id, "create", "therapists", `Đã thêm KTV ${full_name}`, data.id);
     }
-    updateTag(TAGS.therapists);
+    refreshSite(TAGS.therapists);
   } catch (e) {
+    await up.rollback();
     return fail(errorMessage(e));
   }
   if (!id) redirect(`/admin/ktv/${savedId}?da_luu=1`);
@@ -59,6 +62,6 @@ export async function deleteTherapist(fd: FormData) {
   await supabase.from("therapists").delete().eq("id", id);
   await removeImages(supabase, [data?.avatar_path, ...(data?.certificate_paths ?? [])]);
   await logActivity(supabase, user.id, "delete", "therapists", `Đã xóa KTV ${data?.full_name ?? ""}`, id);
-  updateTag(TAGS.therapists);
+  refreshSite(TAGS.therapists);
   redirect("/admin/ktv");
 }

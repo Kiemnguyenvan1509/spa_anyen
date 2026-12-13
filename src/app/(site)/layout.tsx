@@ -6,7 +6,7 @@ import { mediaUrl } from "@/lib/media";
 import { getSettings } from "@/lib/queries";
 
 // Trang công khai được làm mới tối đa mỗi giờ (bài viết hẹn giờ), và ngay khi CMS lưu.
-export const revalidate = 3600;
+export const revalidate = 300; // an toàn: sửa thẳng trong Supabase Studio thì web tự cập nhật sau ≤ 5 phút
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings();

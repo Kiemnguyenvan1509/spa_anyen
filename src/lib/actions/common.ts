@@ -1,9 +1,22 @@
 import "server-only";
 import type { SupabaseClient as BaseClient } from "@supabase/supabase-js";
+import { revalidatePath, updateTag } from "next/cache";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SupabaseClient = BaseClient<any, any, any>;
 import { MEDIA_BUCKET } from "@/lib/media";
+
+/**
+ * Gọi sau mỗi lần lưu nội dung trong CMS để website công khai hiện thay đổi NGAY.
+ * - updateTag: xoá dữ liệu đã cache (unstable_cache) của nhóm nội dung vừa sửa.
+ * - revalidatePath("/", "layout"): xoá luôn các trang HTML đã dựng sẵn (ISR) của toàn site,
+ *   vì updateTag không bảo đảm xoá trang dựng sẵn khi dữ liệu được cache bằng unstable_cache.
+ *   Site nhỏ nên dựng lại toàn bộ trang ở lượt truy cập kế tiếp không tốn kém.
+ */
+export function refreshSite(...tags: string[]) {
+  for (const tag of tags) updateTag(tag);
+  revalidatePath("/", "layout");
+}
 
 export type ActionState = { ok: boolean; message: string } | null;
 
@@ -45,6 +58,27 @@ export async function uploadImage(supabase: SupabaseClient, file: FormDataEntryV
   const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type, cacheControl: "31536000" });
   if (error) throw new Error(`Không tải được ảnh lên: ${error.message}`);
   return path;
+}
+
+/**
+ * Phiên upload cho một lần lưu: ghi lại mọi ảnh đã tải lên để xoá đi nếu lưu thất bại
+ * (tránh ảnh "mồ côi" nằm trong Storage mà không nội dung nào dùng).
+ */
+export function uploadSession(supabase: SupabaseClient) {
+  const uploaded: string[] = [];
+  let committed = false;
+  return {
+    async image(file: FormDataEntryValue | null, folder: string) {
+      const path = await uploadImage(supabase, file, folder);
+      if (path) uploaded.push(path);
+      return path;
+    },
+    /** Gọi ngay sau khi lưu database thành công: từ đây ảnh đã thuộc về nội dung, không được xoá. */
+    commit() {
+      committed = true;
+    },
+    rollback: () => (committed ? Promise.resolve() : removeImages(supabase, uploaded)),
+  };
 }
 
 export async function removeImages(supabase: SupabaseClient, paths: (string | null | undefined)[]) {

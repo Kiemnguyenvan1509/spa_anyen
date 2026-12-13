@@ -1,5 +1,5 @@
 // ĐỌC dữ liệu cho website công khai. Mỗi nhóm dữ liệu gắn một cache tag;
-// server action trong CMS gọi updateTag(tag) để trang cập nhật ngay sau khi lưu.
+// server action trong CMS gọi refreshSite(tag) (actions/common.ts) để trang cập nhật ngay sau khi lưu; ngoài ra tự làm mới mỗi 5 phút.
 import { unstable_cache } from "next/cache";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -40,7 +40,7 @@ function cached<T>(tag: string, key: string, demoValue: T, run: () => Promise<T>
     },
     [key],
     // Làm mới tối đa mỗi giờ để bài viết hẹn giờ đăng tự xuất hiện.
-    { tags: [tag], revalidate: 3600 },
+    { tags: [tag], revalidate: 300 },
   );
 }
 

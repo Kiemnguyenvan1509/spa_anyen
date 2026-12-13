@@ -1,13 +1,13 @@
 "use server";
 
-import { updateTag } from "next/cache";
 import { requireStaff } from "@/lib/auth";
 import { TAGS } from "@/lib/queries";
 import type { OpeningHour } from "@/lib/types";
-import { errorMessage, fail, logActivity, ok, removeImages, text, uploadImage, type ActionState } from "./common";
+import { refreshSite, uploadSession, errorMessage, fail, logActivity, ok, removeImages, text, type ActionState } from "./common";
 
 export async function saveSettings(_: ActionState, fd: FormData): Promise<ActionState> {
   const { supabase, user } = await requireStaff();
+  const up = uploadSession(supabase);
   try {
     const phone = text(fd, "phone");
     const zalo = text(fd, "zalo_phone");
@@ -24,9 +24,9 @@ export async function saveSettings(_: ActionState, fd: FormData): Promise<Action
       .filter((s) => s.value && s.label);
 
     const { data: current } = await supabase.from("site_settings").select("hero_image_path, og_image_path, mission_image_path").eq("id", 1).single();
-    const hero = await uploadImage(supabase, fd.get("hero_image"), "site");
-    const og = await uploadImage(supabase, fd.get("og_image"), "site");
-    const mission = await uploadImage(supabase, fd.get("mission_image"), "site");
+    const hero = await up.image(fd.get("hero_image"), "site");
+    const og = await up.image(fd.get("og_image"), "site");
+    const mission = await up.image(fd.get("mission_image"), "site");
 
     const { error } = await supabase
       .from("site_settings")
@@ -57,12 +57,14 @@ export async function saveSettings(_: ActionState, fd: FormData): Promise<Action
       })
       .eq("id", 1);
     if (error) throw new Error(error.message);
+    up.commit();
 
     await removeImages(supabase, [hero && current?.hero_image_path, og && current?.og_image_path, mission && current?.mission_image_path]);
     await logActivity(supabase, user.id, "update", "site_settings", "Đã cập nhật thông tin website");
-    updateTag(TAGS.settings);
+    refreshSite(TAGS.settings);
     return ok("Đã lưu thay đổi. Website đã cập nhật.");
   } catch (e) {
+    await up.rollback();
     return fail(errorMessage(e));
   }
 }

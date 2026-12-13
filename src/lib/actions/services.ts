@@ -1,14 +1,14 @@
 "use server";
 
-import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { TAGS } from "@/lib/queries";
 import { slugify } from "@/lib/slugify";
-import { bool, errorMessage, fail, int, lines, logActivity, pairs, removeImages, text, uploadImage, type ActionState } from "./common";
+import { refreshSite, uploadSession, bool, errorMessage, fail, int, lines, logActivity, pairs, removeImages, text, type ActionState } from "./common";
 
 export async function saveService(_: ActionState, fd: FormData): Promise<ActionState> {
   const { supabase, user } = await requireStaff();
+  const up = uploadSession(supabase);
   const id = text(fd, "id");
   let savedId = id;
   try {
@@ -20,7 +20,7 @@ export async function saveService(_: ActionState, fd: FormData): Promise<ActionS
       .map(Number)
       .filter((n) => n > 0);
 
-    const thumbnail = await uploadImage(supabase, fd.get("thumbnail"), "services");
+    const thumbnail = await up.image(fd.get("thumbnail"), "services");
     const payload = {
       name,
       slug,
@@ -45,16 +45,19 @@ export async function saveService(_: ActionState, fd: FormData): Promise<ActionS
       const { data: old } = await supabase.from("services").select("thumbnail_path").eq("id", id).single();
       const { error } = await supabase.from("services").update(payload).eq("id", id);
       if (error) throw new Error(error.code === "23505" ? "Đường dẫn (slug) đã tồn tại." : error.message);
+      up.commit();
       if (thumbnail) await removeImages(supabase, [old?.thumbnail_path]);
       await logActivity(supabase, user.id, "update", "services", `Đã cập nhật dịch vụ ${name}`, id);
     } else {
       const { data, error } = await supabase.from("services").insert(payload).select("id").single();
       if (error) throw new Error(error.code === "23505" ? "Đường dẫn (slug) đã tồn tại." : error.message);
+      up.commit();
       savedId = data.id;
       await logActivity(supabase, user.id, "create", "services", `Đã thêm dịch vụ ${name}`, data.id);
     }
-    updateTag(TAGS.services);
+    refreshSite(TAGS.services);
   } catch (e) {
+    await up.rollback();
     return fail(errorMessage(e));
   }
   if (!id) redirect(`/admin/dich-vu/${savedId}?da_luu=1`);
@@ -69,7 +72,7 @@ export async function deleteService(fd: FormData) {
   await supabase.from("services").delete().eq("id", id);
   await removeImages(supabase, [data?.thumbnail_path]);
   await logActivity(supabase, user.id, "delete", "services", `Đã xóa dịch vụ ${data?.name ?? ""}`, id);
-  updateTag(TAGS.services);
+  refreshSite(TAGS.services);
   redirect("/admin/dich-vu");
 }
 
@@ -78,5 +81,5 @@ export async function toggleService(fd: FormData) {
   const id = text(fd, "id");
   if (!id) return;
   await supabase.from("services").update({ is_published: fd.get("value") === "true" }).eq("id", id);
-  updateTag(TAGS.services);
+  refreshSite(TAGS.services);
 }
