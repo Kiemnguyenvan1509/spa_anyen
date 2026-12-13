@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { PostCard, ServiceCard, TestimonialCard, TherapistCard } from "@/components/site/cards";
+import { ScrollRow } from "@/components/site/scroll-row";
 import { ContactBlock } from "@/components/site/contact-block";
 import { ButtonLink, Container, CtaBand, Icon, SectionHeading, ZaloButton } from "@/components/site/ui";
 import { formatPhone } from "@/lib/contact";
@@ -207,11 +208,12 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="flex lg:grid lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg overflow-x-auto pb-gutter-sm snap-x snap-mandatory no-scrollbar">
-              {therapists.slice(0, 4).map((t) => (
+            {/* Hiện tất cả KTV: máy tính 4 người / màn hình, mũi tên hoặc kéo ngang để xem tiếp */}
+            <ScrollRow label="kỹ thuật viên">
+              {therapists.map((t) => (
                 <TherapistCard key={t.id} therapist={t} />
               ))}
-            </div>
+            </ScrollRow>
           </Container>
         </section>
       )}
@@ -243,11 +245,17 @@ export default async function HomePage() {
         <section className="py-section lg:py-section-lg">
           <Container>
             <SectionHeading title="Khách hàng nói gì" subtitle="Cảm nhận thực tế từ những vị khách thường xuyên ghé An Yên tại Phú Nhuận." />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
-              {testimonials.slice(0, 3).map((t) => (
-                <TestimonialCard key={t.id} testimonial={t} />
+            {/* Hiện TẤT CẢ đánh giá: 3 thẻ/hàng trên máy tính, nhiều hơn thì vuốt/cuộn ngang */}
+            <div className="flex gap-gutter-md lg:gap-gutter-lg overflow-x-auto pb-gutter-sm snap-x snap-mandatory">
+              {testimonials.map((t) => (
+                <div key={t.id} className="shrink-0 snap-start w-[85%] sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/3)]">
+                  <TestimonialCard testimonial={t} />
+                </div>
               ))}
             </div>
+            {testimonials.length > 3 && (
+              <p className="mt-gutter-sm font-label text-label-sm text-light-on-surface-variant">Kéo ngang để xem thêm {testimonials.length - 3} đánh giá.</p>
+            )}
           </Container>
         </section>
       )}

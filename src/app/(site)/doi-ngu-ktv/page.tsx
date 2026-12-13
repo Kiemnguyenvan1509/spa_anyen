@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { TherapistCard } from "@/components/site/cards";
+import { ScrollRow } from "@/components/site/scroll-row";
 import { Container, CtaBand, Icon, PageHeader, SectionHeading } from "@/components/site/ui";
 import { mediaUrl } from "@/lib/media";
 import { PLACEHOLDER } from "@/lib/placeholders";
@@ -67,21 +68,21 @@ export default async function TeamPage() {
         <Container>
           <SectionHeading title="Gặp gỡ kỹ thuật viên" subtitle="Bạn có thể chọn KTV nam hoặc nữ khi nhắn Zalo đặt lịch." />
           {therapists.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg">
+            <ScrollRow label="kỹ thuật viên">
+              {/* Hiện TẤT CẢ KTV đang bật hiển thị: máy tính 4 người / màn hình, bấm mũi tên hoặc kéo ngang để xem tiếp */}
               {therapists.map((t) => (
-                <div key={t.id} className="flex flex-col gap-gutter-sm">
-                  <TherapistCard therapist={t} onSelect />
-                  {t.story_html && (
-                    <details className="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md">
-                      <summary className="min-h-[48px] flex items-center cursor-pointer font-label text-label-md text-light-primary">
-                        Đọc câu chuyện của {t.full_name}
-                      </summary>
-                      <div className="prose-anyen font-body text-body-sm pb-gutter-md" dangerouslySetInnerHTML={{ __html: sanitize(t.story_html) }} />
-                    </details>
-                  )}
-                </div>
+                  <TherapistCard key={t.id} therapist={t} onSelect>
+                    {t.story_html && (
+                      <details className="rounded-md bg-light-surface-container border border-light-outline-variant px-gutter-sm">
+                        <summary className="min-h-[44px] flex items-center cursor-pointer font-label text-label-md text-light-primary">
+                          Đọc câu chuyện
+                        </summary>
+                        <div className="prose-anyen font-body text-body-sm pb-gutter-sm" dangerouslySetInnerHTML={{ __html: sanitize(t.story_html) }} />
+                      </details>
+                    )}
+                  </TherapistCard>
               ))}
-            </div>
+            </ScrollRow>
           ) : (
             <p className="font-body text-body-md text-light-on-surface-variant">Thông tin đội ngũ đang được cập nhật.</p>
           )}

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { formatDate, formatDurations } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import type { Post, Service, Testimonial, Therapist } from "@/lib/types";
@@ -35,9 +36,9 @@ export function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-export function TherapistCard({ therapist, onSelect }: { therapist: Therapist; onSelect?: boolean }) {
+export function TherapistCard({ therapist, onSelect, children }: { therapist: Therapist; onSelect?: boolean; children?: ReactNode }) {
   return (
-    <article className="min-w-[270px] sm:min-w-[300px] lg:min-w-0 snap-start bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm h-full">
+    <article className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm h-full">
       <div className="aspect-square w-full overflow-hidden rounded-md bg-light-surface-container">
         {therapist.avatar_path && (
           <img src={mediaUrl(therapist.avatar_path)} alt={`Kỹ thuật viên ${therapist.full_name}`} className={imgBox} loading="lazy" />
@@ -64,6 +65,7 @@ export function TherapistCard({ therapist, onSelect }: { therapist: Therapist; o
         </div>
       )}
       {therapist.quote && <p className="font-body text-body-sm text-light-on-surface-variant italic">“{therapist.quote}”</p>}
+      {children}
       {onSelect && (
         <span className="inline-flex items-center gap-1.5 self-start mt-auto px-2.5 py-1 rounded-full bg-sage-tint text-sage-deep font-label text-label-sm">
           <Icon name="verified" className="text-[16px]" filled />
