@@ -5,11 +5,11 @@ Kiến trúc: Nginx (aaPanel, *Proxy Project*) → Next.js chạy bằng PM2 ở
 
 | Thành phần | Vị trí trên VPS |
 |---|---|
-| Source + `.env.production` | `/www/massage-anyen/src` (ngoài web root, `.env` chmod 600) |
-| Bản đang chạy (standalone) | `/www/massage-anyen/app` (bản trước: `app.old`) |
-| PM2 | app `massage-anyen`, file `/www/massage-anyen/ecosystem.config.cjs` |
+| Source + `.env.production` | `/www/wwwroot/massage-anyen/src` (ngoài web root, `.env` chmod 600) |
+| Bản đang chạy (standalone) | `/www/wwwroot/massage-anyen/app` (bản trước: `app.old`) |
+| PM2 | app `massage-anyen`, file `/www/wwwroot/massage-anyen/ecosystem.config.cjs` |
 | Nginx | `/www/server/panel/vhost/nginx/spakhiemthianyen.com.conf` (bản sao lưu: `/root/spakhiemthianyen.com.conf.bak`) |
-| Log build | `/www/massage-anyen/build.log` |
+| Log build | `/www/wwwroot/massage-anyen/build.log` |
 
 > Build **trên VPS** (Linux), không build trên Windows: thư viện xử lý ảnh `sharp` phải đúng hệ điều hành.
 
@@ -34,14 +34,14 @@ Kiểm tra DNS: `nslookup spakhiemthianyen.com 8.8.8.8` phải ra `157.10.200.11
    NEXT_PUBLIC_SUPABASE_ANON_KEY=<giống .env.local>
    NEXT_PUBLIC_SUPABASE_SCHEMA=massage_anyen
    ```
-2. aaPanel → Files → `/www/massage-anyen/` → upload file `.tgz`.
+2. aaPanel → Files → `/www/wwwroot/massage-anyen/` → upload file `.tgz`.
 3. Terminal:
    ```bash
-   cd /www/massage-anyen && rm -rf src && tar -xzf massage-anyen-src.tgz && chmod 600 src/.env.production
+   cd /www/wwwroot/massage-anyen && rm -rf src && tar -xzf massage-anyen-src.tgz && chmod 600 src/.env.production
    bash src/deploy/vps-build.sh > build.log 2>&1; tail -5 build.log
    ```
    Script `deploy/vps-build.sh` tự `npm ci`, build, thay thư mục `app`, khởi động lại PM2 và in mã HTTP của app.
-4. Lỗi thì quay lại bản trước: `cd /www/massage-anyen && rm -rf app && mv app.old app && pm2 restart massage-anyen`.
+4. Lỗi thì quay lại bản trước: `cd /www/wwwroot/massage-anyen && rm -rf app && mv app.old app && pm2 restart massage-anyen`.
 
 ## Kiểm tra sau deploy
 - `https://spakhiemthianyen.com` mở được, có ổ khoá HTTPS, `www` cũng chạy.

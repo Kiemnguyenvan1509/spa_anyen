@@ -13,7 +13,7 @@ umask 077
 
 BACKUP_ROOT=${BACKUP_ROOT:-/www/backup/spa_anyen}
 KEEP_DAYS=${KEEP_DAYS:-14}            # giữ backup trong bao nhiêu ngày
-APP_BASE=/www/massage-anyen
+APP_BASE=/www/wwwroot/massage-anyen
 SCHEMA=massage_anyen
 BUCKET=massage-anyen-media
 DB_CONTAINER=${DB_CONTAINER:-sbshared-db}

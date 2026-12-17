@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Chạy TRÊN VPS: build từ source và (khởi động lại) app bằng PM2.
-#   Source: /www/massage-anyen/src  (có .env.production)
-#   App chạy: /www/massage-anyen/app (bản standalone)
+#   Source: /www/wwwroot/massage-anyen/src  (có .env.production)
+#   App chạy: /www/wwwroot/massage-anyen/app (bản standalone)
 set -euo pipefail
-BASE=/www/massage-anyen
+BASE=/www/wwwroot/massage-anyen
 cd "$BASE/src"
 test -f .env.production || { echo "Thiếu $BASE/src/.env.production"; exit 1; }
 npm ci --no-audit --no-fund
